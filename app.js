@@ -132,7 +132,7 @@ function onStart(e) {
 
 function onMove(e) {
     if (!isDragging) return;
-    currentX = (e.touches ? e.touches[0].clientX : e.clientX) - startX;
+    currentX = ((e.touches ? e.touches[0].clientX : e.clientX) - startX) * 0.6;
 
     // Rotación y movimiento
     let rotate = currentX * 0.05;
