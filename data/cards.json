@@ -92,7 +92,7 @@
             "texto": "Comprar ingredientes baratos",
             "siguiente_id": "carta_002",
             "impacto": {
-                "dinero": 10,
+                "dinero": -10,
                 "reputacion": -15,
                 "insumos": 20
             }
@@ -377,7 +377,7 @@
             "impacto": {
                 "dinero": -20,
                 "reputacion": 15,
-                "insumos": 10
+                "insumos": -10
             }
         },
         "opcion_derecha": {
@@ -737,7 +737,7 @@
         "opcion_derecha": {
             "texto": "Volver a llamar a Tomás",
             "siguiente_id": "carta_026",
-            "impacto": { "dinero": -10, "reputacion": 10, "insumos": 10 }
+            "impacto": { "dinero": -10, "reputacion": 10, "insumos": -10 }
         }
     },
     {
@@ -1157,7 +1157,7 @@
         "opcion_derecha": {
             "texto": "Moverla con paciencia y corregir",
             "siguiente_id": "carta_mat_005",
-            "impacto": { "dinero": 0, "reputacion": 10, "insumos": 10 }
+            "impacto": { "dinero": 0, "reputacion": 10, "insumos": -20 }
         }
     },
     {
@@ -1484,7 +1484,7 @@
         "opcion_derecha": {
             "texto": "Ponerla a cocinar",
             "siguiente_id": "carta_mia_003",
-            "impacto": { "dinero": -10, "reputacion": 10, "insumos": 10 }
+            "impacto": { "dinero": -10, "reputacion": 10, "insumos": -25 }
         }
     },
     {
@@ -1515,12 +1515,12 @@
         "opcion_izquierda": {
             "texto": "Elogiar su precisión",
             "siguiente_id": "carta_mia_004",
-            "impacto": { "dinero": 15, "reputacion": 20, "insumos": 20 }
+            "impacto": { "dinero": 15, "reputacion": 20, "insumos": -10 }
         },
         "opcion_derecha": {
             "texto": "Pedirle que apure el ritmo",
             "siguiente_id": "carta_mia_005",
-            "impacto": { "dinero": 5, "reputacion": -5, "insumos": 5 }
+            "impacto": { "dinero": 5, "reputacion": -5, "insumos": -15 }
         }
     },
     {
@@ -1550,12 +1550,12 @@
         "imagen": "😰",
         "opcion_izquierda": {
             "texto": "Respetar su ritmo",
-            "siguiente_id": "siguiente_empleado",
+            "siguiente_id": "carta_044",
             "impacto": { "dinero": 15, "reputacion": 15, "insumos": 10 }
         },
         "opcion_derecha": {
             "texto": "Respetar su ritmo",
-            "siguiente_id": "siguiente_empleado",
+            "siguiente_id": "carta_044",
             "impacto": { "dinero": 15, "reputacion": 15, "insumos": 10 }
         }
     },
@@ -1819,24 +1819,6 @@
     },
 
     {
-        "id": "carta_proximamente",
-        "fase": "fin",
-        "titulo": "¡ETAPA COMPLETADA!",
-        "descripcion": "¡Felicidades! Lograste juntar las 150 monedas. El puestito te quedó chico. En la próxima actualización, ¡abrimos el local céntrico!",
-        "imagen": "🎉",
-        "opcion_izquierda": {
-            "texto": "Volver al Menú",
-            "siguiente_id": "reiniciar",
-            "impacto": { "dinero": 0, "reputacion": 0, "insumos": 0 }
-        },
-        "opcion_derecha": {
-            "texto": "Volver al Menú",
-            "siguiente_id": "reiniciar",
-            "impacto": { "dinero": 0, "reputacion": 0, "insumos": 0 }
-        }
-    },
-
-    {
         "id": "game_over_dinero",
         "fase": "fin",
         "titulo": "¡Bancarrota!",
@@ -1862,5 +1844,1234 @@
         "imagen": "❌",
         "opcion_izquierda": { "texto": "Reiniciar", "siguiente_id": "reiniciar", "impacto": { "dinero": 0, "reputacion": 0, "insumos": 0 } },
         "opcion_derecha": { "texto": "Reiniciar", "siguiente_id": "reiniciar", "impacto": { "dinero": 0, "reputacion": 0, "insumos": 0 } }
+    },
+
+
+
+
+
+
+    {
+    "id": "carta_044",
+    "fase": "local_centro",
+    "min_reputacion": 150,
+    "previo_id": "carta_043",
+    "titulo": "¡Llegó fin de mes!",
+    "descripcion": "Terminó tu primer mes en el centro. Hay que pagar los sueldos del equipo y el alquiler del local.",
+    "imagen": "📅",
+    "concepto": "Costos fijos",
+    "aprendizaje": "Son los gastos que pagás todos los meses aunque vendas poco o mucho, como el alquiler y los sueldos.",
+    "opcion_izquierda": {
+      "texto": "Pagar todo a tiempo",
+      "siguiente_id": "carta_045",
+      "impacto": {
+        "dinero": -40,
+        "reputacion": 15,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Pagar los sueldos más tarde",
+      "siguiente_id": "carta_046",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": -20,
+        "insumos": 0
+      }
     }
+  },
+  {
+    "id": "carta_045",
+    "fase": "local_centro",
+    "min_reputacion": 150,
+    "previo_id": [
+      "carta_044",
+      "carta_046"
+    ],
+    "titulo": "Hora de hacer las cuentas",
+    "descripcion": "Te sentás con el cuaderno: sumás todo lo que vendiste y le restás todo lo que gastaste.",
+    "imagen": "🧮",
+    "concepto": "Ganancia",
+    "aprendizaje": "Ganancia = lo que entra (ventas) menos lo que sale (gastos). Si sale más de lo que entra, hay pérdida.",
+    "opcion_izquierda": {
+      "texto": "Anotar todo con detalle",
+      "siguiente_id": "carta_047",
+      "impacto": {
+        "dinero": -5,
+        "reputacion": 10,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Para qué anotar, si hay plata en la caja",
+      "siguiente_id": "carta_048",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": -5,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_046",
+    "fase": "local_centro",
+    "min_reputacion": 150,
+    "previo_id": "carta_044",
+    "titulo": "Tu equipo está molesto",
+    "descripcion": "Tus empleados cuentan con ese sueldo para pagar sus cosas, y no les gustó nada esperar.",
+    "imagen": "😤",
+    "opcion_izquierda": {
+      "texto": "Pedir disculpas y pagar ya",
+      "siguiente_id": "carta_045",
+      "impacto": {
+        "dinero": -45,
+        "reputacion": 10,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Prometer pagar el mes que viene",
+      "siguiente_id": "carta_048",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": -25,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_047",
+    "fase": "local_centro",
+    "min_reputacion": 150,
+    "previo_id": [
+      "carta_045",
+      "carta_048"
+    ],
+    "titulo": "El cuaderno te cuenta un secreto",
+    "descripcion": "Al mirar los números descubrís que el queso es lo que más plata se lleva cada semana.",
+    "imagen": "📒",
+    "concepto": "Comprar por mayor",
+    "aprendizaje": "Si comprás mucha cantidad junta, cada unidad te sale más barata. ¡Pero necesitás plata y lugar para guardarla!",
+    "opcion_izquierda": {
+      "texto": "Buscar un proveedor más barato",
+      "siguiente_id": "carta_049",
+      "impacto": {
+        "dinero": 10,
+        "reputacion": -5,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Comprar el queso por mayor",
+      "siguiente_id": "carta_049",
+      "impacto": {
+        "dinero": -30,
+        "reputacion": 0,
+        "insumos": 40
+      }
+    }
+  },
+  {
+    "id": "carta_048",
+    "fase": "local_centro",
+    "min_reputacion": 150,
+    "previo_id": [
+      "carta_045",
+      "carta_046"
+    ],
+    "titulo": "¿Dónde está la plata?",
+    "descripcion": "Vendés un montón, pero a fin de mes la caja nunca cuadra. No sabés en qué se fue el dinero.",
+    "imagen": "🤷",
+    "opcion_izquierda": {
+      "texto": "Empezar a anotar todo",
+      "siguiente_id": "carta_047",
+      "impacto": {
+        "dinero": -5,
+        "reputacion": 5,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Seguir sin anotar",
+      "siguiente_id": "carta_049",
+      "impacto": {
+        "dinero": -30,
+        "reputacion": -10,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_049",
+    "fase": "local_centro",
+    "min_reputacion": 150,
+    "previo_id": [
+      "carta_047",
+      "carta_048"
+    ],
+    "titulo": "El dueño sube el alquiler",
+    "descripcion": "El dueño del local te avisa que desde el mes que viene el alquiler cuesta más.",
+    "imagen": "🏠",
+    "concepto": "Negociar",
+    "aprendizaje": "Antes de aceptar un precio, podés conversar y proponer algo que convenga a los dos.",
+    "opcion_izquierda": {
+      "texto": "Aceptar el aumento",
+      "siguiente_id": "carta_050",
+      "impacto": {
+        "dinero": -25,
+        "reputacion": 5,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Negociar un contrato más largo",
+      "siguiente_id": "carta_050",
+      "impacto": {
+        "dinero": -10,
+        "reputacion": 5,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_050",
+    "fase": "local_centro",
+    "min_reputacion": 150,
+    "previo_id": "carta_049",
+    "titulo": "¡Se alquila un local enorme!",
+    "descripcion": "La panadería de la esquina cerró y dejó libre un local gigante con horno industrial. Pero es caro.",
+    "imagen": "🏭",
+    "opcion_izquierda": {
+      "texto": "Pedir un préstamo al banco",
+      "siguiente_id": "carta_051",
+      "impacto": {
+        "dinero": 80,
+        "reputacion": 0,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Ahorrar unos meses más",
+      "siguiente_id": "carta_052",
+      "impacto": {
+        "dinero": 20,
+        "reputacion": -5,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_051",
+    "fase": "local_centro",
+    "min_reputacion": 150,
+    "previo_id": "carta_050",
+    "titulo": "El préstamo tiene intereses",
+    "descripcion": "El banco te presta 100 monedas, pero tenés que devolver 120. Esas 20 de más son los intereses.",
+    "imagen": "🏦",
+    "concepto": "Préstamo e interés",
+    "aprendizaje": "El interés es lo que te cobran por usar plata que no es tuya. Cuanto más pedís y más tardás, más pagás.",
+    "opcion_izquierda": {
+      "texto": "Firmar y mudarte ya",
+      "siguiente_id": "carta_053",
+      "impacto": {
+        "dinero": -20,
+        "reputacion": 20,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Pedir menos plata prestada",
+      "siguiente_id": "carta_053",
+      "impacto": {
+        "dinero": -10,
+        "reputacion": 10,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_052",
+    "fase": "local_centro",
+    "min_reputacion": 150,
+    "previo_id": "carta_050",
+    "titulo": "¡Lo lograste ahorrando!",
+    "descripcion": "Tardaste un poco más, pero juntaste la plata sin deberle nada a nadie.",
+    "imagen": "🐷",
+    "concepto": "Ahorro",
+    "aprendizaje": "Ahorrar es guardar una parte de lo que ganás hoy para poder hacer algo más grande mañana.",
+    "opcion_izquierda": {
+      "texto": "Mudarse al local grande",
+      "siguiente_id": "carta_053",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 15,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Mudarse al local grande",
+      "siguiente_id": "carta_053",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 15,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_053",
+    "fase": "local_centro",
+    "min_reputacion": 200,
+    "previo_id": [
+      "carta_051",
+      "carta_052"
+    ],
+    "titulo": "¡Nace La Gran Chipería!",
+    "descripcion": "Llaves en mano, cartel nuevo y un horno gigante. El puestito de la vereda se convirtió en una empresa de verdad.",
+    "imagen": "🔑",
+    "opcion_izquierda": {
+      "texto": "¡Abrir las puertas!",
+      "siguiente_id": "carta_054",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 10,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "¡Abrir las puertas!",
+      "siguiente_id": "carta_054",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 10,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_054",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_053",
+    "titulo": "Primer día en el local grande",
+    "descripcion": "Ahora podés hacer cientos de chipás por día. ¿A quién se los vas a vender?",
+    "imagen": "🏬",
+    "concepto": "Inversión",
+    "aprendizaje": "Invertir es gastar plata hoy en algo (un local, una máquina) que te va a ayudar a ganar más en el futuro.",
+    "opcion_izquierda": {
+      "texto": "Solo a los clientes del local",
+      "siguiente_id": "carta_055",
+      "impacto": {
+        "dinero": 10,
+        "reputacion": 5,
+        "insumos": -10
+      }
+    },
+    "opcion_derecha": {
+      "texto": "También a kioscos y escuelas",
+      "siguiente_id": "carta_056",
+      "impacto": {
+        "dinero": 15,
+        "reputacion": 5,
+        "insumos": -20
+      }
+    }
+  },
+  {
+    "id": "carta_055",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_054",
+    "titulo": "¿A cuánto lo vendo?",
+    "descripcion": "Cada chipá te cuesta 3 monedas en ingredientes. Tenés que decidir el precio para el público.",
+    "imagen": "🏷️",
+    "concepto": "Margen de ganancia",
+    "aprendizaje": "Es la diferencia entre lo que te cuesta hacer algo y el precio al que lo vendés. Si cuesta 3 y lo vendés a 5, ganás 2.",
+    "opcion_izquierda": {
+      "texto": "A 5: precio justo con ganancia",
+      "siguiente_id": "carta_057",
+      "impacto": {
+        "dinero": 20,
+        "reputacion": 10,
+        "insumos": -10
+      }
+    },
+    "opcion_derecha": {
+      "texto": "A 2: el más barato del centro",
+      "siguiente_id": "carta_058",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 15,
+        "insumos": -15
+      }
+    }
+  },
+  {
+    "id": "carta_056",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_054",
+    "titulo": "Un kiosco te hace un pedido grande",
+    "descripcion": "El kiosco de la escuela quiere 200 chipás por semana, pero los quiere más baratos que en el local.",
+    "imagen": "🏫",
+    "concepto": "Mayorista y minorista",
+    "aprendizaje": "Vender por mayor es vender mucho a un mismo cliente más barato. Vender por menor es vender de a poco al público, más caro.",
+    "opcion_izquierda": {
+      "texto": "Aceptar el trato",
+      "siguiente_id": "carta_057",
+      "impacto": {
+        "dinero": 30,
+        "reputacion": 5,
+        "insumos": -30
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Aceptar si te pagan por adelantado",
+      "siguiente_id": "carta_057",
+      "impacto": {
+        "dinero": 20,
+        "reputacion": -5,
+        "insumos": -20
+      }
+    }
+  },
+  {
+    "id": "carta_057",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": [
+      "carta_055",
+      "carta_056",
+      "carta_058"
+    ],
+    "titulo": "Gastos que cambian y gastos que no",
+    "descripcion": "El alquiler y los sueldos cuestan lo mismo siempre. El queso y el almidón dependen de cuántos chipás hagas.",
+    "imagen": "⚖️",
+    "concepto": "Costos fijos y variables",
+    "aprendizaje": "Los fijos no cambian aunque vendas más; los variables crecen con cada chipá. Si vendés más, los fijos se reparten entre más chipás.",
+    "opcion_izquierda": {
+      "texto": "Apagar el horno grande a la tarde",
+      "siguiente_id": "carta_059",
+      "impacto": {
+        "dinero": 15,
+        "reputacion": -5,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Hornear más para repartir los gastos",
+      "siguiente_id": "carta_059",
+      "impacto": {
+        "dinero": 20,
+        "reputacion": 5,
+        "insumos": -20
+      }
+    }
+  },
+  {
+    "id": "carta_058",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_055",
+    "titulo": "Mucha fila, poca plata",
+    "descripcion": "Todo el centro viene a comprarte, pero a fin del día la caja tiene menos plata que a la mañana.",
+    "imagen": "😵",
+    "concepto": "Vender por debajo del costo",
+    "aprendizaje": "Si un chipá te cuesta 3 y lo vendés a 2, cada venta te hace perder 1. ¡Vender más solo empeora la pérdida!",
+    "opcion_izquierda": {
+      "texto": "Subir un poco el precio",
+      "siguiente_id": "carta_057",
+      "impacto": {
+        "dinero": 15,
+        "reputacion": -5,
+        "insumos": -10
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Seguir vendiendo a 2",
+      "siguiente_id": "carta_057",
+      "impacto": {
+        "dinero": -30,
+        "reputacion": 5,
+        "insumos": -20
+      }
+    }
+  },
+  {
+    "id": "carta_059",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_057",
+    "titulo": "¿Cuántos tengo que vender?",
+    "descripcion": "Querés saber cuántos chipás hay que vender por día para pagar todos los gastos.",
+    "imagen": "🎯",
+    "concepto": "Punto de equilibrio",
+    "aprendizaje": "Es la cantidad que tenés que vender para no ganar ni perder. Desde ahí, cada chipá extra es ganancia.",
+    "opcion_izquierda": {
+      "texto": "Hacer la cuenta con calma",
+      "siguiente_id": "carta_060",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 10,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Calcular a ojo",
+      "siguiente_id": "carta_060",
+      "impacto": {
+        "dinero": -10,
+        "reputacion": 0,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_060",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_059",
+    "titulo": "Sequía en el campo",
+    "descripcion": "No llueve hace meses, las vacas dan menos leche y hay poco queso. Todos los queseros suben el precio.",
+    "imagen": "☀️",
+    "concepto": "Oferta y demanda",
+    "aprendizaje": "Cuando hay poco de algo y mucha gente lo quiere, el precio sube. Cuando sobra, el precio baja.",
+    "opcion_izquierda": {
+      "texto": "Comprar mucho ahora, antes de que suba más",
+      "siguiente_id": "carta_061",
+      "impacto": {
+        "dinero": -40,
+        "reputacion": 0,
+        "insumos": 40
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Esperar a que baje",
+      "siguiente_id": "carta_062",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": -5,
+        "insumos": -10
+      }
+    }
+  },
+  {
+    "id": "carta_061",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_060",
+    "titulo": "El depósito está lleno",
+    "descripcion": "Tenés queso para semanas, pero el queso se vence si no lo usás a tiempo.",
+    "imagen": "📦",
+    "concepto": "Stock",
+    "aprendizaje": "Guardar mercadería te protege de las subas, pero ocupa lugar, cuesta plata y se puede echar a perder.",
+    "opcion_izquierda": {
+      "texto": "Hacer una promo para usarlo",
+      "siguiente_id": "carta_063",
+      "impacto": {
+        "dinero": 25,
+        "reputacion": 10,
+        "insumos": -25
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Comprar una heladera grande",
+      "objeto": "heladera",
+      "siguiente_id": "carta_063",
+      "impacto": {
+        "dinero": -25,
+        "reputacion": 0,
+        "insumos": 10
+      }
+    }
+  },
+  {
+    "id": "carta_062",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_060",
+    "titulo": "El queso siguió subiendo",
+    "descripcion": "Esperaste, pero el queso está más caro que nunca. Cada chipá ahora te cuesta más hacerlo.",
+    "imagen": "📈",
+    "opcion_izquierda": {
+      "texto": "Subir el precio del chipá",
+      "siguiente_id": "carta_063",
+      "impacto": {
+        "dinero": 15,
+        "reputacion": -15,
+        "insumos": -10
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Hacer el chipá más chiquito",
+      "siguiente_id": "carta_063",
+      "impacto": {
+        "dinero": 10,
+        "reputacion": -10,
+        "insumos": -5
+      }
+    }
+  },
+  {
+    "id": "carta_063",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": [
+      "carta_061",
+      "carta_062"
+    ],
+    "titulo": "Todo está más caro",
+    "descripcion": "Subió el colectivo, la luz y el almidón. Con las mismas monedas ahorradas hoy comprás menos cosas que el año pasado.",
+    "imagen": "🎈",
+    "concepto": "Inflación",
+    "aprendizaje": "Es cuando los precios suben todos juntos. La plata guardada sin hacer nada pierde valor, porque alcanza para menos.",
+    "opcion_izquierda": {
+      "texto": "Dejar los ahorros en el cajón",
+      "siguiente_id": "carta_064",
+      "impacto": {
+        "dinero": -15,
+        "reputacion": 0,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Ponerlos en un plazo fijo",
+      "siguiente_id": "carta_064",
+      "impacto": {
+        "dinero": 10,
+        "reputacion": 0,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_064",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_063",
+    "titulo": "La amasadora automática",
+    "descripcion": "En una feria ves una amasadora que hace en 10 minutos lo que a tu equipo le lleva una hora.",
+    "imagen": "⚙️",
+    "opcion_izquierda": {
+      "texto": "Comprarla",
+      "objeto": "amasadora",
+      "siguiente_id": "carta_065",
+      "impacto": {
+        "dinero": -40,
+        "reputacion": 10,
+        "insumos": 10
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Seguir amasando a mano",
+      "siguiente_id": "carta_066",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": -5,
+        "insumos": -10
+      }
+    }
+  },
+  {
+    "id": "carta_065",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": [
+      "carta_064",
+      "carta_066"
+    ],
+    "titulo": "¡Producís el doble!",
+    "descripcion": "Con la amasadora, tu mismo equipo hace el doble de chipás en el mismo tiempo.",
+    "imagen": "🚀",
+    "concepto": "Productividad",
+    "aprendizaje": "Es cuánto podés producir con el mismo esfuerzo. Las buenas herramientas hacen que el trabajo rinda más.",
+    "opcion_izquierda": {
+      "texto": "Hacer el doble y vender en ferias",
+      "siguiente_id": "carta_067",
+      "impacto": {
+        "dinero": 35,
+        "reputacion": 10,
+        "insumos": -25
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Hacer lo mismo y que el equipo descanse",
+      "siguiente_id": "carta_067",
+      "impacto": {
+        "dinero": 10,
+        "reputacion": 15,
+        "insumos": -10
+      }
+    }
+  },
+  {
+    "id": "carta_066",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_064",
+    "titulo": "No llegás con los pedidos",
+    "descripcion": "Los kioscos piden más de lo que tu equipo puede amasar. Algunos clientes se van con las manos vacías.",
+    "imagen": "😩",
+    "concepto": "Cuotas",
+    "aprendizaje": "Pagar en cuotas es pagar un poquito cada mes. Es más cómodo, pero muchas veces al final pagás más que al contado.",
+    "opcion_izquierda": {
+      "texto": "Comprar la amasadora en cuotas",
+      "objeto": "amasadora",
+      "siguiente_id": "carta_065",
+      "impacto": {
+        "dinero": -15,
+        "reputacion": 5,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Rechazar pedidos",
+      "siguiente_id": "carta_067",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": -15,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_067",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": [
+      "carta_065",
+      "carta_066"
+    ],
+    "titulo": "Llegó la contadora",
+    "descripcion": "La contadora te explica que de cada venta una parte va al Estado como impuesto, y que tenés que hacer facturas.",
+    "imagen": "🧾",
+    "concepto": "Impuestos",
+    "aprendizaje": "Son la parte de lo que ganamos que pagamos entre todos para tener escuelas, hospitales, calles y plazas.",
+    "opcion_izquierda": {
+      "texto": "Pagar y hacer facturas",
+      "siguiente_id": "carta_068",
+      "impacto": {
+        "dinero": -25,
+        "reputacion": 15,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Vender sin factura",
+      "siguiente_id": "carta_069",
+      "impacto": {
+        "dinero": 10,
+        "reputacion": -20,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_068",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": [
+      "carta_067",
+      "carta_069"
+    ],
+    "titulo": "Un supermercado te llama",
+    "descripcion": "Como tu negocio está en regla, un supermercado quiere vender tus chipás congelados en sus góndolas.",
+    "imagen": "🛒",
+    "opcion_izquierda": {
+      "texto": "Aceptar el desafío",
+      "siguiente_id": "carta_070",
+      "impacto": {
+        "dinero": 40,
+        "reputacion": 15,
+        "insumos": -30
+      }
+    },
+    "opcion_derecha": {
+      "texto": "No, es demasiado trabajo",
+      "siguiente_id": "carta_071",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 0,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_069",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_067",
+    "titulo": "¡Multa!",
+    "descripcion": "Pasa un inspector, ve que no hacés facturas y te pone una multa.",
+    "imagen": "🚨",
+    "opcion_izquierda": {
+      "texto": "Pagar la multa y ponerse en regla",
+      "siguiente_id": "carta_068",
+      "impacto": {
+        "dinero": -40,
+        "reputacion": 5,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Cerrar unos días",
+      "siguiente_id": "carta_071",
+      "impacto": {
+        "dinero": -20,
+        "reputacion": -15,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_070",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_068",
+    "titulo": "Chipá congelado en el súper",
+    "descripcion": "Ahora vendés en el local, a kioscos y en el súper. ¿Cómo querés que la gente reconozca tu chipá?",
+    "imagen": "🧊",
+    "concepto": "Diversificar",
+    "aprendizaje": "Vender en varios lugares o productos distintos te protege: si a uno le va mal, los otros te sostienen.",
+    "opcion_izquierda": {
+      "texto": "Diseñar tu propia marca y logo",
+      "objeto": "marca",
+      "siguiente_id": "carta_072",
+      "impacto": {
+        "dinero": -20,
+        "reputacion": 25,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Venderlo sin marca, más barato",
+      "siguiente_id": "carta_071",
+      "impacto": {
+        "dinero": 20,
+        "reputacion": -5,
+        "insumos": -15
+      }
+    }
+  },
+  {
+    "id": "carta_071",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": [
+      "carta_068",
+      "carta_069",
+      "carta_070",
+      "carta_072"
+    ],
+    "titulo": "Llega una cadena gigante",
+    "descripcion": "\"ChipáMax\" abre al lado. Hacen millones de chipás en fábrica y los venden más baratos que vos.",
+    "imagen": "🏢",
+    "concepto": "Competencia",
+    "aprendizaje": "Cuando hay varios vendiendo lo mismo, cada uno busca algo que lo haga especial: precio, calidad o atención.",
+    "opcion_izquierda": {
+      "texto": "Bajar los precios para competir",
+      "siguiente_id": "carta_073",
+      "impacto": {
+        "dinero": -20,
+        "reputacion": -5,
+        "insumos": -10
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Destacarte por calidad y atención",
+      "siguiente_id": "carta_073",
+      "impacto": {
+        "dinero": -10,
+        "reputacion": 20,
+        "insumos": -5
+      }
+    }
+  },
+  {
+    "id": "carta_072",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_070",
+    "titulo": "Tu marca se hace conocida",
+    "descripcion": "Los chicos del barrio reconocen tu logo en cualquier lado. ¡Tu marca ya vale algo por sí sola!",
+    "imagen": "🌟",
+    "concepto": "Valor de marca",
+    "aprendizaje": "Una marca conocida y querida hace que la gente te elija aunque haya otros vendiendo algo parecido.",
+    "opcion_izquierda": {
+      "texto": "Vender remeras y tazas con el logo",
+      "siguiente_id": "carta_071",
+      "impacto": {
+        "dinero": 15,
+        "reputacion": 10,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Hacer publicidad en redes",
+      "siguiente_id": "carta_071",
+      "impacto": {
+        "dinero": -15,
+        "reputacion": 20,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_073",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_071",
+    "titulo": "El mismo día, dos planes",
+    "descripcion": "El sábado hay una feria gigante en la costanera… ¡y también es el cumpleaños de tu mejor amigo!",
+    "imagen": "🤔",
+    "concepto": "Costo de oportunidad",
+    "aprendizaje": "Cada vez que elegís algo, dejás de hacer otra cosa. Lo que dejás de lado es el costo de tu elección.",
+    "opcion_izquierda": {
+      "texto": "Ir a vender a la feria",
+      "siguiente_id": "carta_074",
+      "impacto": {
+        "dinero": 40,
+        "reputacion": 0,
+        "insumos": -25
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Ir al cumpleaños",
+      "siguiente_id": "carta_074",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 15,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_074",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_073",
+    "titulo": "Diciembre: ¡el aguinaldo!",
+    "descripcion": "En diciembre a tus empleados les corresponde el aguinaldo: un medio sueldo extra.",
+    "imagen": "🎄",
+    "concepto": "Derechos del trabajador",
+    "aprendizaje": "Los trabajadores tienen derechos, como el aguinaldo y las vacaciones. Un buen negocio los cumple y los tiene en cuenta en sus cuentas.",
+    "opcion_izquierda": {
+      "texto": "Pagar el aguinaldo completo",
+      "siguiente_id": "carta_075",
+      "impacto": {
+        "dinero": -40,
+        "reputacion": 20,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "No pagarlo este año",
+      "siguiente_id": "carta_076",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": -30,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_075",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": [
+      "carta_074",
+      "carta_076"
+    ],
+    "titulo": "¡Se rompió el horno grande!",
+    "descripcion": "En plena hora pico, el horno industrial hace un ruido raro y se apaga.",
+    "imagen": "🔧",
+    "concepto": "Fondo de emergencia",
+    "aprendizaje": "Es plata guardada solo para imprevistos. Así un problema no te obliga a cerrar ni a endeudarte.",
+    "opcion_izquierda": {
+      "texto": "Arreglarlo con tus ahorros",
+      "siguiente_id": "carta_077",
+      "impacto": {
+        "dinero": -30,
+        "reputacion": 5,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Comprar uno nuevo en cuotas",
+      "siguiente_id": "carta_077",
+      "impacto": {
+        "dinero": -15,
+        "reputacion": 0,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_076",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_074",
+    "titulo": "El equipo quiere renunciar",
+    "descripcion": "Tus empleados se sienten maltratados y te dicen que van a buscar otro trabajo.",
+    "imagen": "🚪",
+    "opcion_izquierda": {
+      "texto": "Pedir disculpas y pagar con un extra",
+      "siguiente_id": "carta_075",
+      "impacto": {
+        "dinero": -50,
+        "reputacion": 10,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Que se vayan, trabajo solo",
+      "siguiente_id": "game_over",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": -20,
+        "insumos": -20
+      }
+    }
+  },
+  {
+    "id": "carta_077",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_075",
+    "titulo": "Alguien quiere ser tu socio",
+    "descripcion": "Un señor quiere poner plata en tu negocio. A cambio, se queda con una parte de las ganancias para siempre.",
+    "imagen": "🤝",
+    "concepto": "Socios",
+    "aprendizaje": "Un socio te da plata para crecer más rápido, pero desde ese momento el negocio y las ganancias se comparten.",
+    "opcion_izquierda": {
+      "texto": "Aceptar al socio",
+      "objeto": "socio",
+      "siguiente_id": "carta_078",
+      "impacto": {
+        "dinero": 60,
+        "reputacion": 5,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Seguir siendo el único dueño",
+      "siguiente_id": "carta_078",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 5,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_078",
+    "fase": "local_grande",
+    "min_reputacion": 200,
+    "previo_id": "carta_077",
+    "titulo": "Te quieren copiar… ¡con permiso!",
+    "descripcion": "Una señora de Posadas quiere abrir \"La Gran Chipería\" allá, con tu receta y tu marca. Te pagaría una parte de lo que venda.",
+    "imagen": "🗺️",
+    "concepto": "Franquicia",
+    "aprendizaje": "Es prestar tu marca y tu forma de trabajar a otra persona para que abra su propio local, a cambio de un pago.",
+    "opcion_izquierda": {
+      "texto": "Aceptar la franquicia",
+      "siguiente_id": "carta_fin_local_grande",
+      "impacto": {
+        "dinero": 30,
+        "reputacion": 20,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Prefiero ir de a un local por vez",
+      "siguiente_id": "carta_fin_local_grande",
+      "impacto": {
+        "dinero": 10,
+        "reputacion": 5,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_fin_local_grande",
+    "fase": "fin",
+    "titulo": "¡ETAPA COMPLETADA!",
+    "descripcion": "¡La Gran Chipería es un éxito! Aprendiste a manejar precios, costos, préstamos e impuestos. Próximamente: ¡tu chipá llega a otras provincias!",
+    "imagen": "🏆",
+    "opcion_izquierda": {
+      "texto": "Volver al Menú",
+      "siguiente_id": "reiniciar",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 0,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Volver al Menú",
+      "siguiente_id": "reiniciar",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 0,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_rand_18",
+    "fase": "aleatorio_local_grande",
+    "titulo": "¡Fiesta Nacional del Chamamé!",
+    "descripcion": "Llega gente de todo el país a Corrientes y los organizadores te ofrecen un puesto, pero hay que pagar el lugar.",
+    "imagen": "🪗",
+    "concepto": "Costo de oportunidad",
+    "aprendizaje": "A veces hay que gastar para poder ganar más. La pregunta es: ¿lo que gano supera lo que gasto?",
+    "opcion_izquierda": {
+      "texto": "Pagar el puesto y vender",
+      "siguiente_id": "evento_aleatorio",
+      "impacto": {
+        "dinero": 40,
+        "reputacion": 15,
+        "insumos": -35
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Quedarte en el local",
+      "siguiente_id": "evento_aleatorio",
+      "impacto": {
+        "dinero": 10,
+        "reputacion": 0,
+        "insumos": -10
+      }
+    }
+  },
+  {
+    "id": "carta_rand_19",
+    "fase": "aleatorio_local_grande",
+    "titulo": "Carnaval Correntino",
+    "descripcion": "Las comparsas pasan cerca y miles de personas salen a la calle con hambre.",
+    "imagen": "🎭",
+    "opcion_izquierda": {
+      "texto": "Abrir hasta tarde",
+      "siguiente_id": "evento_aleatorio",
+      "impacto": {
+        "dinero": 35,
+        "reputacion": 10,
+        "insumos": -30
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Cerrar temprano como siempre",
+      "siguiente_id": "evento_aleatorio",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 0,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_rand_20",
+    "fase": "aleatorio_local_grande",
+    "titulo": "Oferta del proveedor",
+    "descripcion": "El proveedor te ofrece almidón 3x2 si comprás hoy una bolsa grande.",
+    "imagen": "🛍️",
+    "concepto": "Comprar por mayor",
+    "aprendizaje": "Una oferta conviene si realmente vas a usar lo que comprás antes de que se eche a perder.",
+    "opcion_izquierda": {
+      "texto": "Aprovechar la oferta",
+      "siguiente_id": "evento_aleatorio",
+      "impacto": {
+        "dinero": -20,
+        "reputacion": 0,
+        "insumos": 40
+      }
+    },
+    "opcion_derecha": {
+      "texto": "No necesito tanto ahora",
+      "siguiente_id": "evento_aleatorio",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 0,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_rand_21",
+    "fase": "aleatorio_local_grande",
+    "titulo": "¿Aceptás QR?",
+    "descripcion": "Cada vez más clientes quieren pagar con el celular, pero la app te cobra una pequeña comisión por cada venta.",
+    "imagen": "📲",
+    "concepto": "Comisión",
+    "aprendizaje": "Es una pequeña parte que te cobra un servicio por ayudarte a vender o cobrar.",
+    "opcion_izquierda": {
+      "texto": "Aceptar pagos digitales",
+      "siguiente_id": "evento_aleatorio",
+      "impacto": {
+        "dinero": 15,
+        "reputacion": 10,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Solo efectivo",
+      "siguiente_id": "evento_aleatorio",
+      "impacto": {
+        "dinero": -5,
+        "reputacion": -10,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_rand_22",
+    "fase": "aleatorio_local_grande",
+    "titulo": "Llegó la factura de luz",
+    "descripcion": "Con el horno industrial y las heladeras, la boleta de luz vino altísima.",
+    "imagen": "💡",
+    "opcion_izquierda": {
+      "texto": "Cambiar a lámparas LED",
+      "siguiente_id": "evento_aleatorio",
+      "impacto": {
+        "dinero": -10,
+        "reputacion": 5,
+        "insumos": 0
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Pagar y seguir igual",
+      "siguiente_id": "evento_aleatorio",
+      "impacto": {
+        "dinero": -20,
+        "reputacion": 0,
+        "insumos": 0
+      }
+    }
+  },
+  {
+    "id": "carta_rand_23",
+    "fase": "aleatorio_local_grande",
+    "titulo": "Acto en la escuela",
+    "descripcion": "La escuela del barrio te pide chipás para el acto de fin de año.",
+    "imagen": "🎒",
+    "opcion_izquierda": {
+      "texto": "Donar chipás",
+      "siguiente_id": "evento_aleatorio",
+      "impacto": {
+        "dinero": 0,
+        "reputacion": 25,
+        "insumos": -20
+      }
+    },
+    "opcion_derecha": {
+      "texto": "Venderlos con descuento",
+      "siguiente_id": "evento_aleatorio",
+      "impacto": {
+        "dinero": 15,
+        "reputacion": 10,
+        "insumos": -20
+      }
+    }
+  }
 ]
+

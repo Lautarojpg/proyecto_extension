@@ -16,12 +16,16 @@
     <div id="game-app" class="game-container">
 
     <div id="bg-layer" class="bg-illustration">
-        <img src="public/image/chipa_portada2.png" alt="Puesto de Chipa">
+        <img id="bg-base" src="public/image/chipa_portada2.png" alt="Puesto de Chipa">
         <img id="cartel" src="public/image/cartel.png" class="objeto oculto">
         <img id="flyers" src="public/image/flyers.png" class="objeto oculto">
         <img id="hornito" src="public/image/hornito.png" class="objeto oculto">
         <img id="tomas" src="public/image/tomas.png" class="objeto oculto">
-        <img id="puesto_city" src="public/image/puesto_city.png" class="objeto oculto">
+        <img id="puesto_city" src="public/image/puesto_city.png" class="oculto" alt="Local de Chipa en el centro">
+        <img id="bg-large" src="public/image/gran_local_chipa.png" class="oculto" alt="Gran local de Chipa">
+        <img id="bg-base-mobile" class="bg-mobile oculto" src="public/image/local_casa_celu.png" alt="Puesto de Chipa en celular">
+        <img id="bg-city-mobile" class="bg-mobile oculto" src="public/image/local_chipa_celu.png" alt="Local de Chipa en celular">
+        <img id="bg-large-mobile" class="bg-mobile oculto" src="public/image/gran_local_chipa_celu.png" alt="Gran local de Chipa en celular">
 
     </div>
 
@@ -32,7 +36,7 @@
             <div class="menu-content">
                 <!-- Cartel de Título Estilo Madera -->
                 <div class="title-board animate-bounce-soft">
-                    <h1 class="game-title">Puesto de Chipa</h1>
+                    <h1 class="game-title">Mi Primer Chipá</h1>
                 </div>
                 <!-- Botón Principal JUGAR -->
                 <div class="menu-actions">
@@ -61,6 +65,7 @@
 
     <!-- Contenedor Principal de la Carta -->
     <div id="game-container">
+        <div id="impact-feedback" aria-live="polite"></div>
         <div id="card" class="card">
             <div id="choice-overlay" class="choice-overlay"></div>
             <div id="card-image" class="card-image">🍋</div>
@@ -74,33 +79,39 @@
 <div id="modal-settings" class="modal-overlay hidden-modal">
     <div class="modal-card">
         <div class="modal-header">
-            <h2>⚙️ Ajustes del Juego</h2>
-            <button class="btn-close-modal" data-close="modal-settings">✖</button>
+            <div class="modal-title-wrap">
+                <span class="modal-title-icon">⚙️</span>
+                <div>
+                    <span class="modal-eyebrow">Preferencias</span>
+                    <h2>Ajustes del juego</h2>
+                </div>
+            </div>
+            <button class="btn-close-modal" data-close="modal-settings" aria-label="Cerrar ajustes">✕</button>
         </div>
         <div class="modal-body">
             <div class="setting-row">
-                <span>🎵 Volumen de Música:</span>
+                <span class="setting-label"><span class="setting-icon">🎵</span>Volumen de música</span>
                 <div class="volume-control">
                     <input type="range" id="music-volume-slider" min="0" max="100" value="50" class="range-slider">
                     <span id="music-volume-value" class="volume-badge">50%</span>
                 </div>
             </div>
             <div class="setting-row">
-                <span>🔊 Volumen SFX:</span>
+                <span class="setting-label"><span class="setting-icon">🔊</span>Volumen de efectos</span>
                 <div class="volume-control">
                     <input type="range" id="volume-slider" min="0" max="100" value="80" class="range-slider">
                     <span id="volume-value" class="volume-badge">80%</span>
                 </div>
             </div>
             <div class="setting-row">
-                <span>🖥️ Calibración de Pantalla:</span>
+                <span class="setting-label"><span class="setting-icon">🖥️</span>Pantalla</span>
                 <div class="calibrate-actions">
-                    <button id="btn-toggle-fullscreen" class="btn-modal-action" title="Pantalla Completa">📺 Pantalla Completa</button>
+                    <button id="btn-toggle-fullscreen" class="btn-modal-action" title="Pantalla completa">📺 Pantalla completa</button>
                 </div>
             </div>
         </div>
         <div class="modal-footer">
-            <button class="btn-modal-confirm" data-close="modal-settings">Aceptar</button>
+            <button class="btn-modal-confirm" data-close="modal-settings">Listo</button>
         </div>
     </div>
 </div>

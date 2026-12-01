@@ -1,3 +1,5 @@
+/* global musicManager */
+
 // ============ SISTEMA DE AUDIO (Web Audio API) ============
 
 class SoundManager {

@@ -1,3 +1,5 @@
+/* global soundManager */
+
 // ============ MOTOR DE MÚSICA ADAPTATIVA 8-BITS (Web Audio API) ============
 
 class MusicManager8Bit {

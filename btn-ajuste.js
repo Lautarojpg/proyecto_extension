@@ -1,3 +1,5 @@
+/* global soundManager, musicManager */
+
 // ============ LÓGICA DEL MODAL ============
 
 const modalSettings = document.getElementById('modal-settings');
@@ -60,12 +62,23 @@ if (typeof musicManager !== 'undefined') {
     });
 }
 
-// Pantalla completa
-document.getElementById('btn-toggle-fullscreen').addEventListener('click', () => {
+// Pantalla completa / ventana
+const fullscreenButton = document.getElementById('btn-toggle-fullscreen');
+
+function actualizarTextoPantalla() {
+    const estaEnFullscreen = Boolean(document.fullscreenElement);
+    fullscreenButton.textContent = estaEnFullscreen ? '🪟 Ventana' : '📺 Pantalla completa';
+    fullscreenButton.title = estaEnFullscreen ? 'Salir de pantalla completa' : 'Entrar en pantalla completa';
+}
+
+fullscreenButton.addEventListener('click', () => {
     if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(err => console.log(err));
     } else {
         document.exitFullscreen();
     }
 });
+
+document.addEventListener('fullscreenchange', actualizarTextoPantalla);
+actualizarTextoPantalla();
 

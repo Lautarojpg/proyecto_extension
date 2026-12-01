@@ -1,7 +1,18 @@
+/* global soundManager, musicManager */
+
 let cartas = [];
+const mazos = {
+    tutorial: [],
+    puesto_casa: [],
+    local_centro: [],
+    local_grande: [],
+    eventos_aleatorios: [],
+    sistema: []
+};
 let cartaActual = null;
 let siguienteCartaHistoria = null;
 let empleadosContratados = [];
+let faseEscenarioActual = "tutorial";
 
 // Puntuación inicial
 let economia = {
@@ -14,7 +25,26 @@ let economia = {
 async function cargarJuego() {
     const res = await fetch('./data/cards.json');
     cartas = await res.json();
-    mostrarCarta(cartas[0].id);
+    organizarMazos();
+    mostrarCarta(mazos.tutorial[0].id);
+}
+
+function organizarMazos() {
+    Object.values(mazos).forEach(mazo => mazo.length = 0);
+
+    cartas.forEach(carta => {
+        if (carta.fase === 'aleatorio' || carta.id.includes('rand')) {
+            mazos.eventos_aleatorios.push(carta);
+        } else if (mazos[carta.fase]) {
+            mazos[carta.fase].push(carta);
+        } else {
+            mazos.sistema.push(carta);
+        }
+    });
+}
+
+function buscarCarta(id) {
+    return Object.values(mazos).flat().find(carta => carta.id === id);
 }
 
 function volverAlInicio() {
@@ -39,7 +69,7 @@ function volverAlInicio() {
     }
 
     // 3. Preparar la primera carta
-    mostrarCarta(cartas[0].id);
+    mostrarCarta(mazos.tutorial[0].id);
 
     // 4. Cambiar las pantallas
     document.getElementById("stats-bar").style.display = "none";
@@ -62,6 +92,34 @@ function actualizarMusicaSegunEstado() {
     }
 }
 
+function actualizarEscenario(carta) {
+    let faseEscenario = carta.fase;
+
+    // Un evento aleatorio debe conservar el escenario de la historia que dejó en pausa.
+    if (carta.fase === "aleatorio") {
+        const cartaEnEspera = siguienteCartaHistoria ? buscarCarta(siguienteCartaHistoria) : null;
+        faseEscenario = cartaEnEspera ? cartaEnEspera.fase : faseEscenarioActual;
+    } else if (carta.fase === "aleatorio_local_grande" || carta.id === "carta_fin_local_grande") {
+        faseEscenario = "local_grande";
+    } else if (carta.fase === "fin") {
+        faseEscenario = faseEscenarioActual;
+    }
+
+    if (["tutorial", "puesto_casa", "local_centro", "local_grande"].includes(faseEscenario)) {
+        faseEscenarioActual = faseEscenario;
+    }
+
+    const esLocalCentro = faseEscenario === "local_centro";
+    const esLocalGrande = faseEscenario === "local_grande";
+
+    document.getElementById('bg-base').classList.toggle('oculto', esLocalCentro || esLocalGrande);
+    document.getElementById('puesto_city').classList.toggle('oculto', !esLocalCentro);
+    document.getElementById('bg-large').classList.toggle('oculto', !esLocalGrande);
+    document.getElementById('bg-base-mobile').classList.toggle('oculto', esLocalCentro || esLocalGrande);
+    document.getElementById('bg-city-mobile').classList.toggle('oculto', !esLocalCentro);
+    document.getElementById('bg-large-mobile').classList.toggle('oculto', !esLocalGrande);
+}
+
 function mostrarCarta(id) {
 
     if (id === "reiniciar") {
@@ -69,7 +127,10 @@ function mostrarCarta(id) {
         return;
     }
 
-    cartaActual = cartas.find(c => c.id === id) || cartas[0];
+    cartaActual = buscarCarta(id) || mazos.tutorial[0];
+
+    // Tutorial y puesto_casa comparten el puesto frente a casa. El centro usa otro fondo.
+    actualizarEscenario(cartaActual);
 
     document.getElementById('card-title').innerText = cartaActual.titulo;
     document.getElementById('card-description').innerText = cartaActual.descripcion;
@@ -119,20 +180,24 @@ const cardElem = document.getElementById('card');
 const overlayElem = document.getElementById('choice-overlay');
 
 let startX = 0, currentX = 0, isDragging = false;
+let gestureStartedDuringCooldown = false;
+let decisionLocked = false;
 
 // Umbral para que aparezca la vista previa (texto/color) mientras arrastrás
 const PREVIEW_THRESHOLD = 80;
 // Umbral para que se confirme la decisión al soltar (a más alto, más recorrido hace falta)
 const DECISION_THRESHOLD = 160;
+const DECISION_COOLDOWN_MS = 300;
 
 function onStart(e) {
+    gestureStartedDuringCooldown = decisionLocked;
     isDragging = true;
     startX = e.touches ? e.touches[0].clientX : e.clientX;
 }
 
 function onMove(e) {
     if (!isDragging) return;
-    currentX = ((e.touches ? e.touches[0].clientX : e.clientX) - startX) * 0.6;
+    currentX = (e.touches ? e.touches[0].clientX : e.clientX) - startX;
 
     // Rotación y movimiento
     let rotate = currentX * 0.05;
@@ -161,12 +226,24 @@ function onEnd() {
     if (!isDragging) return;
     isDragging = false;
 
+    // Durante el cooldown se puede previsualizar la opción, pero no confirmarla.
+    if (decisionLocked || gestureStartedDuringCooldown) {
+        cardElem.style.transform = `translate(0px, 0px) rotate(0deg)`;
+        overlayElem.className = 'choice-overlay';
+        overlayElem.innerText = '';
+        currentX = 0;
+        gestureStartedDuringCooldown = false;
+        return;
+    }
+
     if (currentX < -DECISION_THRESHOLD) {
         // Decisión IZQUIERDA
+        iniciarCooldownDecision();
         if (typeof soundManager !== 'undefined') soundManager.playSwipeLeft();
         ejecutarDecision(cartaActual.opcion_izquierda);
     } else if (currentX > DECISION_THRESHOLD) {
         // Decisión DERECHA
+        iniciarCooldownDecision();
         if (typeof soundManager !== 'undefined') soundManager.playSwipeRight();
         ejecutarDecision(cartaActual.opcion_derecha);
     } else {
@@ -175,6 +252,64 @@ function onEnd() {
         overlayElem.className = 'choice-overlay';
     }
     currentX = 0;
+    gestureStartedDuringCooldown = false;
+}
+
+function iniciarCooldownDecision() {
+    decisionLocked = true;
+    cardElem.classList.add('decision-cooldown');
+
+    window.setTimeout(() => {
+        decisionLocked = false;
+        cardElem.classList.remove('decision-cooldown');
+    }, DECISION_COOLDOWN_MS);
+}
+
+function esPantallaMovil() {
+    return window.matchMedia('(max-width: 768px)').matches;
+}
+
+function mostrarImpacto(impacto) {
+    const feedback = document.getElementById('impact-feedback');
+    const estadisticas = [
+        { clave: 'dinero', icono: '💰' },
+        { clave: 'reputacion', icono: '⭐' },
+        { clave: 'insumos', icono: '📦' }
+    ];
+
+    feedback.replaceChildren();
+    estadisticas
+        .filter(({ clave }) => impacto[clave] !== 0)
+        .forEach(({ clave, icono }) => {
+            const cambio = impacto[clave];
+            const item = document.createElement('span');
+            item.className = `impact-item ${cambio > 0 ? 'impact-positive' : 'impact-negative'}`;
+            item.textContent = `${icono} ${cambio > 0 ? '+' : ''}${cambio}`;
+            feedback.appendChild(item);
+        });
+
+    if (!feedback.children.length) return;
+    feedback.classList.remove('impact-visible');
+    void feedback.offsetWidth;
+    feedback.classList.add('impact-visible');
+    window.setTimeout(() => feedback.classList.remove('impact-visible'), 900);
+}
+
+function mostrarSiguienteCarta(id, impacto) {
+    mostrarImpacto(impacto);
+
+    if (!esPantallaMovil()) {
+        mostrarCarta(id);
+        return;
+    }
+
+    cardElem.classList.add('mobile-card-break');
+    cardElem.style.transform = `translate(0px, 0px) rotate(0deg)`;
+
+    window.setTimeout(() => {
+        mostrarCarta(id);
+        cardElem.classList.remove('mobile-card-break');
+    }, 500);
 }
 
 function ejecutarDecision(opcion) {
@@ -200,22 +335,19 @@ function ejecutarDecision(opcion) {
     // 3. Revisamos si perdió
     const idDerrota = verificarDerrota();
     if (idDerrota) {
-        mostrarCarta(idDerrota);
+        mostrarSiguienteCarta(idDerrota, impactoFinal);
         return;
     }
 
     // 4. Revisar avance de etapa según dinero
-    const esFaseCentro = cartaActual.fase === "local_centro";
-    if (!esFaseCentro && economia.dinero >= 150 && !cartaActual.id.includes("rand") && !cartaActual.id.includes("tut")) {
-        mostrarCarta("carta_024");
-        return;
-    } else if (esFaseCentro && economia.dinero >= 300 && cartaActual.id !== "carta_proximamente") {
-        mostrarCarta("carta_proximamente");
+    const esFaseCasa = cartaActual.fase === "puesto_casa";
+    if (esFaseCasa && economia.dinero >= 150 && !cartaActual.id.includes("rand") && !cartaActual.id.includes("tut")) {
+        mostrarSiguienteCarta("carta_024", impactoFinal);
         return;
     }
 
     // 5. Sistema de Cartas Aleatorias e Intercalado
-    const esCartaActualAleatoria = cartaActual.id.includes("rand");
+    const esCartaActualAleatoria = cartaActual.fase.startsWith("aleatorio");
     const esTutorial = cartaActual.id.includes("tut");
 
     // Resolver IDs especiales de empleados
@@ -232,26 +364,27 @@ function ejecutarDecision(opcion) {
             // Reanudar la carta de la historia principal que estaba en espera
             const proximaId = siguienteCartaHistoria;
             siguienteCartaHistoria = null;
-            mostrarCarta(proximaId);
+            mostrarSiguienteCarta(proximaId, impactoFinal);
         } else if (idDestino === "evento_aleatorio") {
             // Si no hay carta de historia en cola (ej. fase final), mostrar otro evento aleatorio
-            mostrarCarta(obtenerCartaAleatoria().id);
+            mostrarSiguienteCarta(obtenerCartaAleatoria().id, impactoFinal);
         } else {
-            mostrarCarta(idDestino);
+            mostrarSiguienteCarta(idDestino, impactoFinal);
         }
     } else {
         // Carta de la historia principal o tutorial
         if (idDestino === "evento_aleatorio") {
-            mostrarCarta(obtenerCartaAleatoria().id);
+            mostrarSiguienteCarta(obtenerCartaAleatoria().id, impactoFinal);
         } else {
             // Probabilidad del 10% de activar un evento aleatorio antes de seguir la historia principal
             const PROBABILIDAD_EVENTO_RANDOM = 0.10;
             const esEmpleadoConflict = cartaActual.id.includes("mat") || cartaActual.id.includes("nic") || cartaActual.id.includes("mar") || cartaActual.id.includes("mia");
-            if (!esTutorial && !esEmpleadoConflict && Math.random() < PROBABILIDAD_EVENTO_RANDOM) {
+            const esFlujoEmpleados = ["carta_032", "carta_033", "carta_034", "carta_035", "carta_036", "carta_037", "carta_038", "carta_039", "carta_040", "carta_041", "carta_042", "carta_043"].includes(cartaActual.id);
+            if (!esTutorial && !esEmpleadoConflict && !esFlujoEmpleados && Math.random() < PROBABILIDAD_EVENTO_RANDOM) {
                 siguienteCartaHistoria = idDestino;
-                mostrarCarta(obtenerCartaAleatoria().id);
+                mostrarSiguienteCarta(obtenerCartaAleatoria().id, impactoFinal);
             } else {
-                mostrarCarta(idDestino);
+                mostrarSiguienteCarta(idDestino, impactoFinal);
             }
         }
     }
@@ -272,9 +405,12 @@ function obtenerSegundoConflictosEmpleado() {
 }
 
 function obtenerCartaAleatoria() {
-    let eventos = cartas.filter(c => c.id.includes("rand") && c.id !== cartaActual.id);
+    const faseEvento = cartaActual.fase.startsWith("aleatorio")
+        ? cartaActual.fase
+        : cartaActual.fase === "local_grande" ? "aleatorio_local_grande" : "aleatorio";
+    let eventos = mazos.eventos_aleatorios.filter(c => c.fase === faseEvento && c.id !== cartaActual.id);
     if (eventos.length === 0) {
-        eventos = cartas.filter(c => c.id.includes("rand"));
+        eventos = mazos.eventos_aleatorios.filter(c => c.fase === faseEvento);
     }
     return eventos[Math.floor(Math.random() * eventos.length)];
 }
