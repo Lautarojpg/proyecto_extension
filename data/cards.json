@@ -1368,12 +1368,12 @@
         "imagen": "✨",
         "opcion_izquierda": {
             "texto": "Continuar con la jornada",
-            "siguiente_id": "siguiente_empleado",
+            "siguiente_id": "carta_044",
             "impacto": { "dinero": 25, "reputacion": 25, "insumos": -10 }
         },
         "opcion_derecha": {
             "texto": "Continuar con la jornada",
-            "siguiente_id": "siguiente_empleado",
+            "siguiente_id": "carta_044",
             "impacto": { "dinero": 25, "reputacion": 25, "insumos": -10 }
         }
     },
